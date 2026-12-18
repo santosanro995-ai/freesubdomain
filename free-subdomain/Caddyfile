@@ -1,0 +1,9 @@
+freesubdomain.icodedevs.biz.id {
+	tls /etc/caddy/certs/portal-origin.pem /etc/caddy/certs/portal-origin-key.pem
+	reverse_proxy 127.0.0.1:8080
+}
+
+*.icodecloud.biz.id {
+	tls /etc/caddy/certs/subdomains-origin.pem /etc/caddy/certs/subdomains-origin-key.pem
+	reverse_proxy 127.0.0.1:8080
+}

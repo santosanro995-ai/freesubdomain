@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8ff">
+  <meta name="description" content="Buat nama subdomain gratis untuk proyek dan layanan lokal Anda.">
+  <title>FreeSub — Subdomain gratis untuk proyekmu</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202432;
+      --muted: #687386;
+      --blue: #315ee8;
+      --blue-dark: #4b45db;
+      --pale: #eef2ff;
+      --line: #e4e7ed;
+      --white: #fff;
+      --green: #159466;
+      --orange: #f0a12a;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f4f6fa; color: var(--ink); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .shell { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+
+    .topbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      color: white;
+      background: linear-gradient(110deg, #2860e8 0%, #3657e8 54%, #5144db 100%);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 13px; color: white; font-size: 27px; font-weight: 780; letter-spacing: -.8px; }
+    .brand-mark {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      border: 2px solid rgba(255,255,255,.86); border-radius: 50%;
+      color: white; background: rgba(255,255,255,.16);
+    }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .account-chip { display: flex; align-items: center; gap: 11px; max-width: min(460px, 60vw); padding: 5px 0; border: 0; color: white; background: transparent; text-align: left; cursor: pointer; }
+    .account-avatar { position: relative; flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; overflow: hidden; border: 2px solid rgba(255,255,255,.8); border-radius: 50%; background: rgba(255,255,255,.2); font-size: 13px; font-weight: 800; }
+    .account-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .account-copy { display: grid; line-height: 1.25; }
+    .account-copy strong { font-size: 14px; }
+    .account-copy span { max-width: 260px; overflow: hidden; margin-top: 3px; color: rgba(255,255,255,.78); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .plan-badge { padding: 5px 11px; border-radius: 6px; color: white; background: #16b979; font-size: 11px; font-weight: 800; letter-spacing: .3px; }
+    .subnav { overflow-x: auto; border-bottom: 1px solid #e1e4eb; background: white; scrollbar-width: thin; }
+    .nav-links { min-width: max-content; display: flex; align-items: stretch; gap: 31px; color: #353a46; font-size: 14px; font-weight: 650; }
+    .nav-links a { display: inline-flex; align-items: center; min-height: 62px; border-bottom: 3px solid transparent; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--blue); }
+    .nav-links a[aria-current="page"] { border-bottom-color: var(--blue); }
+    .primary:hover { background: var(--blue-dark); }
+
+    .hero { padding: 28px 0 40px; background: #f4f6fa; }
+    .hero-grid { display: block; }
+    .hero-grid > div:first-child {
+      padding: 22px 25px; border: 1px solid var(--line); border-left: 5px solid var(--orange);
+      border-radius: 13px; background: white; box-shadow: 0 5px 18px rgba(28,38,61,.045);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px;
+      border: 1px solid #dce5fc; border-radius: 6px; color: #3157bc; background: #f6f8ff;
+      font-size: 12px; font-weight: 700; letter-spacing: .2px;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 3px #fff0d6; }
+    h1 { max-width: 760px; margin: 13px 0 8px; font-size: clamp(30px, 4vw, 39px); line-height: 1.18; letter-spacing: -1.5px; }
+    h1 span { color: var(--blue); }
+    .hero-copy { max-width: 760px; margin: 0; color: #626d7e; font-size: 14px; line-height: 1.75; }
+    .hero-points { display: flex; flex-wrap: wrap; gap: 17px; margin-top: 17px; color: #4e5869; font-size: 12px; font-weight: 600; }
+    .hero-points span { display: inline-flex; align-items: center; gap: 7px; }
+    .check { color: var(--blue); font-weight: 800; }
+
+    .generator {
+      margin-top: 18px; padding: 24px; border: 1px solid var(--line); border-left: 5px solid var(--orange);
+      border-radius: 13px; background: white; box-shadow: 0 5px 18px rgba(28,38,61,.045);
+    }
+    .generator-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .generator h2 { margin: 0 0 4px; font-size: 18px; letter-spacing: -.4px; }
+    .generator-sub { margin: 0; color: var(--muted); font-size: 13px; }
+    .free-tag { padding: 4px 9px; border-radius: 7px; color: #16784f; background: #eaf8f1; font-size: 11px; font-weight: 750; }
+    .field-label { display: block; margin: 23px 0 8px; color: #4a5870; font-size: 12px; font-weight: 700; }
+    .domain-input { display: flex; align-items: center; overflow: hidden; border: 1px solid #dce4f0; border-radius: 10px; background: white; transition: border-color .2s, box-shadow .2s; }
+    .domain-input:focus-within { border-color: #85a9f5; box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+    .domain-input input { min-width: 0; flex: 1; padding: 13px 12px 13px 14px; border: 0; outline: 0; color: var(--ink); font: inherit; font-size: 14px; }
+    .domain-suffix { padding-right: 13px; color: #73819a; font-size: 12px; white-space: nowrap; }
+    .port-field { max-width: 240px; }
+    .port-field input { width: 100%; padding: 10px 12px; border: 1px solid #dce4f0; border-radius: 9px; color: var(--ink); background: white; font: inherit; font-size: 14px; }
+    .port-help { margin: 5px 0 0; color: #78859a; font-size: 11px; }
+    .primary {
+      width: 100%; margin-top: 12px; padding: 13px 16px; display: flex; align-items: center; justify-content: center; gap: 9px;
+      border: 0; border-radius: 9px; color: white; background: var(--blue); cursor: pointer; font-size: 14px; font-weight: 700;
+      transition: background .2s, transform .2s;
+    }
+    .primary:active { transform: translateY(1px); }
+    .primary svg { width: 17px; height: 17px; }
+    .result { display: none; margin-top: 16px; padding: 14px; border: 1px solid #dce9ff; border-radius: 10px; background: #f5f8ff; }
+    .result.visible { display: block; animation: appear .2s ease-out; }
+    @keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .result-label { color: #62728d; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
+    .result-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 5px 0 10px; }
+    .result-domain { overflow-wrap: anywhere; color: #1c4fae; font-size: 15px; font-weight: 750; }
+    .copy-button { flex: 0 0 auto; padding: 6px 9px; border: 1px solid #d8e2f1; border-radius: 7px; color: #42536e; background: white; cursor: pointer; font-size: 11px; font-weight: 650; }
+    .copy-button:hover { border-color: #9bb9f3; color: var(--blue); }
+    .preview-note { margin: 0; color: #8a5c18; font-size: 11px; line-height: 1.55; }
+    .preview-note strong { color: #79500f; }
+    .credential-box { margin-top: 13px; padding-top: 12px; border-top: 1px solid #e1e9f5; }
+    .credential-box[hidden] { display: none; }
+    .credential-box a { color: #1c4fae; font-weight: 700; text-decoration: underline; }
+    .agent-launch { margin-top: 14px; }
+    .agent-launch[hidden] { display: none; }
+    .agent-launch pre { margin: 8px 0 9px; padding: 13px; overflow-x: auto; border: 1px solid #dce4f0; border-radius: 8px; color: #e7edff; background: #1c2942; font: 11px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .launch-foot { margin: 0; color: #718098; font-size: 11px; line-height: 1.55; }
+    .generator-foot { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 14px 0 0; color: #8793a7; font-size: 11px; }
+
+    .section { padding: 24px 0 34px; }
+    .section-heading { margin: 0 0 17px; text-align: left; }
+    .section-kicker { color: var(--blue); font-size: 11px; font-weight: 750; letter-spacing: .8px; text-transform: uppercase; }
+    .section-heading h2 { margin: 4px 0 4px; font-size: 25px; letter-spacing: -.7px; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .feature-card { padding: 20px; border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 11px; background: white; box-shadow: 0 4px 14px rgba(28,38,61,.035); }
+    .feature-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; color: var(--blue); background: var(--pale); }
+    .feature-icon svg { width: 20px; height: 20px; }
+    .feature-card h3 { margin: 14px 0 6px; font-size: 14px; letter-spacing: -.2px; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .steps { background: transparent; }
+    .steps .shell { padding: 23px; border: 1px solid var(--line); border-left: 5px solid var(--orange); border-radius: 13px; background: white; box-shadow: 0 5px 18px rgba(28,38,61,.04); }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+    .step { display: flex; align-items: flex-start; gap: 14px; }
+    .step-number { flex: 0 0 auto; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; color: white; background: var(--blue); font-size: 13px; font-weight: 750; }
+    .step h3 { margin: 2px 0 4px; font-size: 14px; }
+    .step p { margin: 0; color: #63728a; font-size: 12px; line-height: 1.7; }
+    .notice { margin-top: 24px; padding: 13px 15px; border: 1px solid #f1dfbf; border-radius: 8px; color: #626d7e; background: #fffaf1; font-size: 12px; }
+    .notice strong { color: #9a6416; }
+    footer { padding: 20px 0; border-top: 1px solid var(--line); background: white; color: #7a8799; font-size: 12px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .footer-brand { color: var(--ink); font-weight: 750; }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 5; padding: 11px 16px; border-radius: 9px; color: white; background: #18345f; box-shadow: 0 8px 25px rgba(19,35,68,.22); font-size: 13px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .auth-dialog { width: min(440px, calc(100% - 32px)); padding: 0; overflow: hidden; border: 1px solid #e1e6f0; border-radius: 16px; color: var(--ink); background: white; box-shadow: 0 25px 80px rgba(19,35,68,.25); }
+    .auth-dialog::backdrop { background: rgba(20,30,50,.48); backdrop-filter: blur(3px); }
+    .dialog-content { padding: 25px; }
+    .dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .dialog-head h2 { margin: 0; font-size: 21px; letter-spacing: -.5px; }
+    .dialog-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .dialog-close { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 8px; color: #53627a; background: white; cursor: pointer; font-size: 18px; }
+    .oauth-list { display: grid; gap: 11px; margin-top: 24px; }
+    .oauth-button { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 11px; border: 1px solid #dfe4ec; border-radius: 9px; color: #202432; background: white; cursor: pointer; font-size: 14px; font-weight: 650; transition: border-color .2s, background .2s; }
+    .oauth-button:hover:not(:disabled) { border-color: #9eb3ef; background: #f8faff; }
+    .oauth-button:disabled { color: #929aaa; background: #f4f5f8; cursor: not-allowed; }
+    .oauth-button svg { width: 19px; height: 19px; }
+    .auth-message { margin: 15px 0 0; padding: 10px 12px; border-radius: 8px; color: #69758a; background: #f4f6fa; font-size: 12px; line-height: 1.55; }
+    .profile-panel[hidden], .login-panel[hidden] { display: none; }
+    .profile-panel { margin-top: 22px; text-align: center; }
+    .profile-photo { width: 76px; height: 76px; margin: 0 auto 13px; display: grid; place-items: center; overflow: hidden; border: 3px solid #e4eaff; border-radius: 50%; color: var(--blue); background: #f0f3ff; font-size: 21px; font-weight: 800; }
+    .profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-panel h3 { margin: 0; font-size: 18px; }
+    .profile-panel p { margin: 4px 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+    .profile-provider { margin: 10px 0 18px !important; color: #425f9f !important; font-size: 11px !important; font-weight: 700; }
+    .logout-button { width: 100%; padding: 11px; border: 1px solid #e8caca; border-radius: 8px; color: #a33a3a; background: white; cursor: pointer; font-size: 13px; font-weight: 700; }
+    .logout-button:hover { background: #fff7f7; }
+    .generator-foot.auth-required { color: #8a5c18; }
+
+    @media (max-width: 800px) {
+      .hero { padding: 22px 0 28px; }
+      .feature-grid, .steps-grid { grid-template-columns: 1fr; }
+      .feature-card { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; }
+      .feature-card h3 { margin: 2px 0 4px; }
+      .feature-card p { grid-column: 2; }
+      .section { padding: 18px 0 25px; }
+    }
+    @media (max-width: 540px) {
+      .shell { width: min(100% - 32px, 1200px); }
+      .topbar { min-height: 70px; }
+      .brand { gap: 9px; font-size: 21px; }
+      .brand-mark { width: 39px; height: 39px; }
+      .brand-mark svg { width: 21px; height: 21px; }
+      .account-chip { gap: 7px; }
+      .account-avatar { width: 36px; height: 36px; font-size: 11px; }
+      .account-chip { max-width: 65vw; }
+      .account-copy { max-width: 35vw; }
+      .account-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .account-copy span { max-width: 35vw; }
+      .plan-badge { padding: 5px 8px; font-size: 10px; }
+      .nav-links { gap: 23px; font-size: 13px; }
+      .nav-links a { min-height: 54px; }
+      .hero { padding: 17px 0 21px; }
+      .hero-grid > div:first-child, .generator { padding: 18px; }
+      h1 { font-size: 29px; letter-spacing: -1px; }
+      .hero-copy { font-size: 13px; }
+      .hero-points { gap: 9px 14px; font-size: 11px; }
+      .domain-input input { padding-left: 10px; font-size: 12px; }
+      .domain-suffix { padding-right: 9px; font-size: 10px; }
+      .section-heading h2 { font-size: 22px; }
+      .steps .shell { padding: 18px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="shell nav">
+        <a class="brand" href="#overview" aria-label="FreeSub beranda">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 17.5a4.5 4.5 0 0 1 0-9h2m8 0a4.5 4.5 0 0 1 0 9h-2m-7-5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          FreeSub
+        </a>
+        <button class="account-chip" id="profile-button" type="button" aria-label="Masuk ke FreeSub" aria-haspopup="dialog">
+          <span class="account-avatar" aria-hidden="true">
+            <span id="avatar-initials">FS</span>
+            <img id="avatar-image" alt="" hidden>
+          </span>
+          <span class="account-copy"><strong id="profile-name">Masuk</strong><span id="profile-email">Login dengan Google atau GitHub</span></span>
+          <span class="plan-badge">GRATIS</span>
+        </button>
+      </div>
+    </div>
+    <nav class="subnav" aria-label="Navigasi utama">
+      <div class="shell nav-links">
+        <a href="#overview">Dasbor</a>
+        <a href="#generator" aria-current="page">Buat Subdomain</a>
+        <a href="#fitur">Tunnel</a>
+        <a href="#cara-kerja">Dokumentasi</a>
+      </div>
+    </nav>
+  </header>
+
+  <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+    <div class="dialog-content">
+      <div class="dialog-head">
+        <div>
+          <h2 id="auth-title">Masuk ke FreeSub</h2>
+          <p id="auth-subtitle">Gunakan akun Google atau GitHub untuk melanjutkan.</p>
+        </div>
+        <button class="dialog-close" id="close-auth" type="button" aria-label="Tutup">×</button>
+      </div>
+      <div class="login-panel" id="login-panel">
+        <div class="oauth-list">
+          <button class="oauth-button" id="google-login" type="button" disabled>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.93c-.58 2.96-2.26 5.48-4.74 7.18l7.65 5.94c4.47-4.13 7.14-10.2 7.14-17.59Z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.75-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19Z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.86l-7.65-5.94c-2.13 1.43-4.86 2.28-8.25 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg>
+            Lanjutkan dengan Google
+          </button>
+          <button class="oauth-button" id="github-login" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.67 2.7 3.31 2.03.1-.73.39-1.23.7-1.51-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.29-2.6 5.23-5.09 5.5.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+            Lanjutkan dengan GitHub
+          </button>
+        </div>
+        <p class="auth-message" id="auth-message" role="status">Memeriksa ketersediaan login...</p>
+      </div>
+      <section class="profile-panel" id="profile-panel" hidden>
+        <div class="profile-photo">
+          <span id="profile-initials">FS</span>
+          <img id="profile-photo-image" alt="" hidden>
+        </div>
+        <h3 id="dialog-profile-name"></h3>
+        <p id="dialog-profile-email"></p>
+        <p class="profile-provider" id="profile-provider"></p>
+        <button class="logout-button" id="logout" type="button">Keluar dari akun</button>
+      </section>
+    </div>
+  </dialog>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid" id="overview">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Panel layanan FreeSub</span>
+          <h1>Subdomain untuk <span>proyekmu.</span></h1>
+          <p class="hero-copy">Buat alamat publik, sambungkan aplikasi lokal melalui tunnel, dan bagikan proyekmu dengan mudah.</p>
+          <div class="hero-points">
+            <span><b class="check" aria-hidden="true">✓</b> Nama subdomain acak</span>
+            <span><b class="check" aria-hidden="true">✓</b> Tunnel HTTP/HTTPS</span>
+            <span><b class="check" aria-hidden="true">✓</b> Halaman offline otomatis</span>
+          </div>
+        </div>
+
+        <section class="generator" id="generator" aria-labelledby="generator-title">
+          <div class="generator-head">
+            <div>
+              <h2 id="generator-title">Buat subdomain baru</h2>
+              <p class="generator-sub">Satu nama acak untuk proyek atau aplikasi lokalmu.</p>
+            </div>
+            <span class="free-tag">GRATIS</span>
+          </div>
+          <label class="field-label" for="subdomain">Nama subdomain</label>
+          <div class="domain-input">
+            <input id="subdomain" type="text" autocomplete="off" spellcheck="false" maxlength="24" placeholder="Klik tombol untuk nama acak" aria-describedby="domain-suffix" readonly>
+            <span class="domain-suffix" id="domain-suffix">.icodecloud.biz.id</span>
+          </div>
+          <div class="port-field">
+            <label class="field-label" for="local-port">Port aplikasi lokal</label>
+            <input id="local-port" type="number" min="1" max="65535" step="1" value="3000">
+            <p class="port-help">Contoh: 3000 (Node.js) atau 8000 (Python).</p>
+          </div>
+          <button class="primary" id="generate" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.64-6.36-2.12 2.12m-8.48 8.48-2.12 2.12m0-12.72 2.12 2.12m8.48 8.48 2.12 2.12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/></svg>
+            Generate subdomain
+          </button>
+          <div class="result" id="result" aria-live="polite">
+            <span class="result-label">Subdomain kamu</span>
+            <div class="result-row">
+              <span class="result-domain" id="result-domain"></span>
+              <button class="copy-button" id="copy" type="button">Salin</button>
+            </div>
+            <p class="preview-note" id="result-note"><strong>Pratinjau saja:</strong> nama ini belum terdaftar atau aktif.</p>
+            <div class="credential-box" id="credential-box" hidden>
+              <span class="result-label">Token tunnel · simpan, hanya ditampilkan sekali</span>
+              <div class="result-row">
+                <span class="result-domain" id="agent-token"></span>
+                <button class="copy-button" id="copy-token" type="button">Salin token</button>
+              </div>
+              <p class="preview-note">Unduh <a href="/agent.mjs" download="agent.mjs">agent.mjs</a>, lalu jalankan di komputer yang menjalankan aplikasimu.</p>
+              <div class="agent-launch" id="agent-launch" hidden>
+                <p class="preview-note">Jalankan perintah ini di PowerShell pada komputer yang menjalankan aplikasi lokalmu:</p>
+                <pre><code id="agent-command"></code></pre>
+                <button class="copy-button" id="copy-command" type="button">Salin perintah</button>
+                <p class="launch-foot">Perintah meminta token secara terpisah agar token tidak tersimpan di command history. Jangan bagikan token kepada orang lain.</p>
+              </div>
+            </div>
+          </div>
+          <p class="generator-foot auth-required" id="generator-foot"><span aria-hidden="true">🔒</span> Login dengan Google atau GitHub untuk membuat subdomain.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="fitur">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="section-kicker">Dibuat untuk developer</span>
+          <h2>Fokus ke proyekmu</h2>
+          <p>Alamat yang mudah diingat untuk membagikan ide dan menguji aplikasi.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 7.6 7.5 9.5 4.3-1.9 7.5-5 7.5-9.5V6L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><h3>Subdomain yang mudah diingat</h3><p>Dapatkan nama acak pada domain icodecloud.biz.id untuk proyek pilihanmu.</p></div>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m8 10-2 2 2 2m4 0 2-2-2-2m3 5 2-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><h3>Tunnel untuk aplikasi lokal</h3><p>Jalankan agent untuk meneruskan request publik ke aplikasi Node.js atau Python di komputermu.</p></div>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 0 2.35-5.65L4 8.7m0-4.2v4.2h4.2M12 8v4l2.8 1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><h3>Fallback offline otomatis</h3><p>Halaman status FreeSub ditampilkan saat tunnel atau aplikasi lokal sedang tidak aktif.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps" id="cara-kerja">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="section-kicker">Cara kerja</span>
+          <h2>Tiga langkah sederhana</h2>
+          <p>Mulai dari nama yang cocok hingga membagikan proyekmu.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step"><span class="step-number">1</span><div><h3>Buat nama</h3><p>Generate nama acak atau ketik nama subdomain yang kamu inginkan.</p></div></article>
+          <article class="step"><span class="step-number">2</span><div><h3>Hubungkan layanan</h3><p>Setelah layanan DNS dan tunnel tersedia, arahkan subdomain ke aplikasi lokalmu.</p></div></article>
+          <article class="step"><span class="step-number">3</span><div><h3>Bagikan alamatnya</h3><p>Bagikan URL publik agar tim atau temanmu bisa membuka proyek tersebut.</p></div></article>
+        </div>
+        <aside class="notice"><strong>Sebelum go-live:</strong> arahkan DNS wildcard <code>*.icodecloud.biz.id</code> ke IP VPS, siapkan sertifikat TLS untuk domain utama dan wildcard, lalu jalankan server Node.js. Langkah deploy lengkap ada di README.</aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-row">
+      <span class="footer-brand">FreeSub</span>
+      <span>Subdomain gratis untuk ide yang terus berjalan.</span>
+      <span>© <span id="year"></span> FreeSub</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
+      var input = document.getElementById("subdomain");
+      var result = document.getElementById("result");
+      var resultDomain = document.getElementById("result-domain");
+      var resultNote = document.getElementById("result-note");
+      var credentialBox = document.getElementById("credential-box");
+      var agentToken = document.getElementById("agent-token");
+      var agentLaunch = document.getElementById("agent-launch");
+      var agentCommand = document.getElementById("agent-command");
+      var localPortInput = document.getElementById("local-port");
+      var generateButton = document.getElementById("generate");
+      var toast = document.getElementById("toast");
+      var profileButton = document.getElementById("profile-button");
+      var profileName = document.getElementById("profile-name");
+      var profileEmail = document.getElementById("profile-email");
+      var avatarImage = document.getElementById("avatar-image");
+      var avatarInitials = document.getElementById("avatar-initials");
+      var authDialog = document.getElementById("auth-dialog");
+      var authMessage = document.getElementById("auth-message");
+      var loginPanel = document.getElementById("login-panel");
+      var profilePanel = document.getElementById("profile-panel");
+      var googleButton = document.getElementById("google-login");
+      var githubButton = document.getElementById("github-login");
+      var currentUser = null;
+      var providers = { google: false, github: false };
+      var localPreview = window.location.protocol === "file:";
+      var toastTimer;
+
+      function randomName() {
+        var values = new Uint8Array(7);
+        window.crypto.getRandomValues(values);
+        var name = "app-";
+        for (var i = 0; i < values.length; i++) {
+          name += alphabet[values[i] % alphabet.length];
+        }
+        return name;
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2200);
+      }
+
+      function initialsFor(name) {
+        return (name || "FS").trim().split(/\s+/).slice(0, 2).map(function (part) {
+          return part.charAt(0);
+        }).join("").toUpperCase() || "FS";
+      }
+
+      function setAvatar(image, initials, user) {
+        initials.textContent = initialsFor(user ? user.name : "FreeSub");
+        image.hidden = true;
+        image.removeAttribute("src");
+        if (!user || typeof user.avatar !== "string") return;
+        try {
+          var avatarUrl = new URL(user.avatar);
+          if (avatarUrl.protocol !== "https:") return;
+          image.src = avatarUrl.href;
+          image.hidden = false;
+          initials.hidden = true;
+          image.onerror = function () {
+            image.hidden = true;
+            initials.hidden = false;
+          };
+        } catch (error) {
+          return;
+        }
+      }
+
+      function updateAccount(user) {
+        currentUser = user;
+        var signedIn = Boolean(user);
+        profileName.textContent = signedIn ? user.name : "Masuk";
+        profileEmail.textContent = signedIn ? (user.email || "Email tidak tersedia") : "Login dengan Google atau GitHub";
+        profileButton.setAttribute("aria-label", signedIn ? "Profil " + user.name : "Masuk ke FreeSub");
+        setAvatar(avatarImage, avatarInitials, user);
+        loginPanel.hidden = signedIn;
+        profilePanel.hidden = !signedIn;
+        document.getElementById("auth-title").textContent = signedIn ? "Profil akun" : "Masuk ke FreeSub";
+        document.getElementById("auth-subtitle").textContent = signedIn
+          ? "Akun yang terhubung ke FreeSub."
+          : "Gunakan akun Google atau GitHub untuk melanjutkan.";
+        document.getElementById("dialog-profile-name").textContent = signedIn ? user.name : "";
+        document.getElementById("dialog-profile-email").textContent = signedIn ? (user.email || "Email tidak tersedia") : "";
+        document.getElementById("profile-provider").textContent = signedIn
+          ? "Terhubung dengan " + (user.provider === "google" ? "Google" : "GitHub")
+          : "";
+        setAvatar(
+          document.getElementById("profile-photo-image"),
+          document.getElementById("profile-initials"),
+          user
+        );
+        generateButton.disabled = !signedIn && !localPreview;
+        if (signedIn) {
+          document.getElementById("generator-foot").textContent = "🔒 Subdomain yang dibuat akan terhubung ke akun ini.";
+        } else if (localPreview) {
+          document.getElementById("generator-foot").textContent = "Pratinjau lokal saja. Login diperlukan untuk mendaftarkan subdomain.";
+        } else {
+          document.getElementById("generator-foot").textContent = "Login dengan Google atau GitHub untuk membuat subdomain.";
+        }
+      }
+
+      function updateProviderButtons() {
+        googleButton.disabled = !providers.google;
+        githubButton.disabled = !providers.github;
+        if (!providers.google && !providers.github) {
+          authMessage.textContent = "Login belum aktif. Admin perlu mengatur kredensial OAuth Google atau GitHub di server.";
+        } else if (!providers.google || !providers.github) {
+          authMessage.textContent = "Pilih penyedia yang tersedia. Login menautkan subdomain ke akunmu.";
+        } else {
+          authMessage.textContent = "Pilih Google atau GitHub. Email dan nama profil digunakan untuk akun FreeSub.";
+        }
+      }
+
+      async function loadAuthState() {
+        var responses = await Promise.all([
+          fetch("/api/auth/providers", { credentials: "same-origin" }),
+          fetch("/api/auth/me", { credentials: "same-origin" })
+        ]);
+        if (!responses[0].ok || !responses[1].ok) {
+          throw new Error("Status autentikasi tidak dapat dimuat.");
+        }
+        providers = await responses[0].json();
+        var session = await responses[1].json();
+        updateProviderButtons();
+        updateAccount(session.user || null);
+      }
+
+      function showPreview(name) {
+        input.value = name;
+        resultDomain.textContent = name + ".icodecloud.biz.id";
+        resultNote.innerHTML = "<strong>Pratinjau saja:</strong> nama ini belum terdaftar atau aktif.";
+        credentialBox.hidden = true;
+        agentLaunch.hidden = true;
+        result.classList.add("visible");
+      }
+
+      function updateAgentCommand(name) {
+        var port = Number(localPortInput.value);
+        var copyCommandButton = document.getElementById("copy-command");
+        if (!Number.isInteger(port) || port < 1 || port > 65535) {
+          agentCommand.textContent = "";
+          copyCommandButton.disabled = true;
+          return;
+        }
+        agentCommand.textContent = [
+          "$env:FREESUB_SERVER_URL = '" + window.location.origin + "'",
+          "$env:FREESUB_SUBDOMAIN = '" + name + "'",
+          "$env:FREESUB_PORT = '" + port + "'",
+          "$env:FREESUB_TOKEN = Read-Host 'Tempel token fs_live_...'",
+          "node .\\agent.mjs"
+        ].join("\n");
+        copyCommandButton.disabled = false;
+      }
+
+      async function createSubdomain() {
+        var localPort = Number(localPortInput.value);
+        if (!Number.isInteger(localPort) || localPort < 1 || localPort > 65535) {
+          showToast("Port aplikasi harus berupa angka antara 1 dan 65535.");
+          localPortInput.focus();
+          return;
+        }
+        if (window.location.protocol === "file:") {
+          showPreview(randomName());
+          return;
+        }
+        if (!currentUser) {
+          showToast("Login dahulu untuk membuat subdomain.");
+          authDialog.showModal();
+          return;
+        }
+        generateButton.disabled = true;
+        try {
+          var response = await fetch("/api/subdomains", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: "{}"
+          });
+          var payload = await response.json();
+          if (!response.ok) throw new Error(payload.error || "Server menolak pendaftaran.");
+          input.value = payload.subdomain;
+          resultDomain.textContent = payload.domain;
+          agentToken.textContent = payload.token;
+          resultNote.textContent = "Subdomain terdaftar. Halaman offline akan tampil sampai tunnel agent tersambung.";
+          credentialBox.hidden = false;
+          agentLaunch.hidden = false;
+          updateAgentCommand(payload.subdomain);
+          result.classList.add("visible");
+          showToast("Subdomain berhasil didaftarkan.");
+        } catch (error) {
+          showToast("Pendaftaran gagal: " + error.message);
+        } finally {
+          generateButton.disabled = false;
+        }
+      }
+
+      generateButton.addEventListener("click", createSubdomain);
+      profileButton.addEventListener("click", function () {
+        authDialog.showModal();
+      });
+      document.getElementById("close-auth").addEventListener("click", function () {
+        authDialog.close();
+      });
+      authDialog.addEventListener("click", function (event) {
+        if (event.target === authDialog) authDialog.close();
+      });
+      googleButton.addEventListener("click", function () {
+        if (providers.google) window.location.href = "/auth/google";
+      });
+      githubButton.addEventListener("click", function () {
+        if (providers.github) window.location.href = "/auth/github";
+      });
+      document.getElementById("logout").addEventListener("click", async function () {
+        var logoutButton = document.getElementById("logout");
+        logoutButton.disabled = true;
+        try {
+          var response = await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" });
+          if (!response.ok) throw new Error("Server menolak proses logout.");
+          updateAccount(null);
+          updateProviderButtons();
+          authDialog.close();
+          showToast("Kamu sudah keluar.");
+        } catch (error) {
+          showToast("Logout gagal: " + error.message);
+        } finally {
+          logoutButton.disabled = false;
+        }
+      });
+
+      function copyText(value) {
+        if (!value) return;
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(value).then(function () {
+            showToast("Tersalin ke clipboard.");
+          }).catch(function () {
+            showToast("Tidak dapat menyalin. Silakan salin secara manual.");
+          });
+        } else {
+          var temporary = document.createElement("textarea");
+          temporary.value = value;
+          temporary.setAttribute("readonly", "");
+          temporary.style.position = "fixed";
+          temporary.style.opacity = "0";
+          document.body.appendChild(temporary);
+          temporary.select();
+          var copied = document.execCommand("copy");
+          temporary.remove();
+          showToast(copied ? "Tersalin ke clipboard." : "Tidak dapat menyalin. Silakan salin secara manual.");
+        }
+      }
+
+      document.getElementById("copy").addEventListener("click", function () {
+        copyText(resultDomain.textContent);
+      });
+      document.getElementById("copy-token").addEventListener("click", function () {
+        copyText(agentToken.textContent);
+      });
+      document.getElementById("copy-command").addEventListener("click", function () {
+        copyText(agentCommand.textContent);
+      });
+      localPortInput.addEventListener("input", function () {
+        if (agentToken.textContent) updateAgentCommand(input.value);
+      });
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      if (localPreview) {
+        updateProviderButtons();
+        updateAccount(null);
+        authMessage.textContent = "Mode pratinjau. Login Google/GitHub aktif setelah OAuth dikonfigurasi di server.";
+      } else {
+        loadAuthState().catch(function (error) {
+          updateProviderButtons();
+          updateAccount(null);
+          authMessage.textContent = error.message;
+          showToast(error.message);
+        });
+      }
+
+      var authResult = new URLSearchParams(window.location.search).get("auth");
+      if (authResult) {
+        if (authResult === "success") showToast("Login berhasil.");
+        else showToast("Login gagal atau dibatalkan. Silakan coba lagi.");
+        window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+      }
+    }());
+  </script>
+</body>
+</html>
